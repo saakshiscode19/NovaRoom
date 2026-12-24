@@ -2,7 +2,7 @@
  
 A full-stack video conferencing web application inspired by Zoom — built with React on the frontend and Node.js/Express on the backend, with real-time communication powered by WebRTC and Socket.IO.
  
-🔗 **Live Demo:** [zoom-clone-xi-teal.vercel.app](https://zoom-clone-xi-teal.vercel.app)
+🔗 **Live Demo:** [novaroom](https://novaroom-zwfa.onrender.com)
  
 ---
  
