@@ -1,0 +1,15 @@
+{
+  "name": "zoom-clone",
+  "private": true,
+  "scripts": {
+    "setup": "npm install && npm install --prefix Backend && npm install --prefix Frontend && npm run env",
+    "env": "node -e \"const fs=require('fs');fs.existsSync('Backend/.env')||fs.copyFileSync('Backend/.env.example','Backend/.env')\"",
+    "start": "concurrently --kill-others --names backend,frontend \"npm start --prefix Backend\" \"npm start --prefix Frontend\"",
+    "build": "npm install --prefix Backend && npm install --prefix Frontend && CI=false GENERATE_SOURCEMAP=false npm run build --prefix Frontend",
+    "online": "node Backend/src/app.js",
+    "test": "npm test --prefix Backend"
+  },
+  "devDependencies": {
+    "concurrently": "^9.0.0"
+  }
+}
