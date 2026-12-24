@@ -10,11 +10,12 @@ const describe = ({ name, status, who, lines, partials, mic, micOn }) => {
         const reply = partials.find((line) => line.ai);
         return { look: "speaking", label: `${name} is speaking`, detail: reply && lastWords(reply.text) };
     }
+    if (status === "searching") return { look: "thinking", label: `${name} is looking it up`, detail: "Searching the web" };
     if (status === "connecting") return { look: "thinking", label: `${name} is connecting`, detail: "Wait a moment before you talk" };
     if (status === "hearing") return { look: "hearing", label: `Hearing ${who}`, detail: speech && lastWords(speech.text) };
     if (status === "thinking") return { look: "thinking", label: `${name} is thinking`, detail: speech && lastWords(speech.text) };
 
-    const last = speech || lines[lines.length - 1];
+    const last = speech || [...lines].reverse().find((line) => line.text);
     let detail = last ? `${last.name}: ${lastWords(last.text)}` : `Say "${name}" to ask it something`;
     if (!micOn) detail = "You are muted, so it can't hear you";
     else if (mic === "starting") detail = "Starting your microphone";

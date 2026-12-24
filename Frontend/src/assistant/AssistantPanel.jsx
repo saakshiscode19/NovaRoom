@@ -3,6 +3,18 @@ import { Button, IconButton } from "@mui/material";
 import CloseIcon from "@mui/icons-material/Close";
 import styles from "./assistant.module.css";
 
+const Sources = ({ links }) => (
+    <p className={styles.sources}>
+        Sources:{" "}
+        {links.slice(0, 5).map((link, index) => (
+            <React.Fragment key={link.url}>
+                {index > 0 && ", "}
+                <a href={link.url} target="_blank" rel="noopener noreferrer">{link.title}</a>
+            </React.Fragment>
+        ))}
+    </p>
+);
+
 export default function AssistantPanel({ assistant, open, shifted, onClose }) {
     const { active, name, lines, partials, notice, error, language, setLanguage } = assistant;
     const end = useRef(null);
@@ -34,9 +46,11 @@ export default function AssistantPanel({ assistant, open, shifted, onClose }) {
                     ) : (
                         <>
                             <p>
-                                {name} listens, writes a live transcript, and speaks up with its own views.
+                                {name} listens, writes a live transcript, speaks up with its own views, and can
+                                look things up on the web.
                                 Say "{name}" to talk to it. While it is here, everyone's microphone is sent to
                                 Google Gemini. On the free plan, Google may use it to improve its products.
+                                What it searches for is sent to Tavily, a search service.
                             </p>
                             <Button variant="contained" onClick={assistant.add}>Add to meeting</Button>
                         </>
@@ -67,7 +81,7 @@ export default function AssistantPanel({ assistant, open, shifted, onClose }) {
                     {(active || lines.length > 0) && (
                         <div className={styles.transcript}>
                             {!lines.length && !partials.length && <p>The transcript appears here when someone talks.</p>}
-                            {lines.map((line, index) => (
+                            {lines.map((line, index) => line.sources ? <Sources key={index} links={line.sources.links} /> : (
                                 <p key={index} className={line.ai ? styles.ai : undefined}><b>{line.name}:</b> {line.text}</p>
                             ))}
                             {partials.map((line, index) => (

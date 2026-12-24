@@ -73,6 +73,7 @@ export const useAssistant = (socketRef, micOn) => {
             });
             if (final) setLines((lines) => [...lines, line].slice(-MAX_LINES));
         });
+        socket.on("assistant-sources", (sources) => setLines((lines) => [...lines, { sources }].slice(-MAX_LINES)));
         socket.on("assistant-audio", (sound) => {
             setError("");
             playVoice(sound);

@@ -152,3 +152,8 @@
 
 .ai { color: #a65200; }
 .partial { color: #666; }
+
+.panel .sources {
+    font-size: 0.8rem;
+    margin-bottom: 8px;
+}
